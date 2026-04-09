@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Every Breath Counts — Ahmedabad Dust Exposure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 1 — CITY SCENE
+  ════════════════════════════════════════════ -->
+  <section id="section-city" class="section section--full">
+    <canvas id="city-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="city-overlay">
+      <div class="city-title">
+        <p class="city-label">AHMEDABAD, 2024</p>
+        <h1 class="city-heading">Every Breath<br/><em>Counts</em></h1>
+        <p class="city-sub">Average AQI: <strong>114.47 µg/m³</strong> &nbsp;·&nbsp; Dominant pollutant: PM10</p>
+      </div>
+      <div class="city-aqi-badge">
+        <span class="aqi-number">114</span>
+        <span class="aqi-label">AQI<br/>Moderate–Poor</span>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll to explore</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 2 — PERSONAS INHALING
+  ════════════════════════════════════════════ -->
+  <section id="section-personas" class="section section--dark">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-tag">10 YEARS OF EXPOSURE</p>
+        <h2 class="section-title">Who breathes<br/>the city?</h2>
+        <p class="section-desc">Each persona represents <span class="highlight-number" id="counter-people">0</span> people in Ahmedabad's workforce. The dust they inhale is not equal.</p>
+      </div>
+
+      <div class="personas-stage">
+        <!-- Particle funnels canvas overlay -->
+        <canvas id="funnel-canvas"></canvas>
+
+        <!-- Three persona columns -->
+        <div class="persona-col" id="persona-office">
+          <div class="persona-3d-wrap">
+            <canvas class="persona-canvas" id="canvas-office" width="240" height="360"></canvas>
+          </div>
+          <div class="persona-info">
+            <h3 class="persona-name">Office Worker</h3>
+            <p class="persona-hours">4 hrs / day outdoors</p>
+            <div class="persona-dust-bar">
+              <div class="dust-fill" style="width:19.2%"></div>
+            </div>
+            <p class="persona-grams"><span class="gram-num">0.8</span> <span class="gram-unit">grams</span></p>
+            <p class="persona-ratio">Exposure ratio: <strong>1×</strong></p>
+          </div>
+        </div>
+
+        <div class="persona-col" id="persona-traffic">
+          <div class="persona-3d-wrap">
+            <canvas class="persona-canvas" id="canvas-traffic" width="240" height="360"></canvas>
+          </div>
+          <div class="persona-info">
+            <h3 class="persona-name">Traffic Police</h3>
+            <p class="persona-hours">12 hrs / day on road</p>
+            <div class="persona-dust-bar">
+              <div class="dust-fill" style="width:57.1%"></div>
+            </div>
+            <p class="persona-grams"><span class="gram-num">2.4</span> <span class="gram-unit">grams</span></p>
+            <p class="persona-ratio">Exposure ratio: <strong>3×</strong></p>
+          </div>
+        </div>
+
+        <div class="persona-col" id="persona-construction">
+          <div class="persona-3d-wrap">
+            <canvas class="persona-canvas" id="canvas-construction" width="240" height="360"></canvas>
+          </div>
+          <div class="persona-info">
+            <h3 class="persona-name">Construction Worker</h3>
+            <p class="persona-hours">20 hrs / day at site</p>
+            <div class="persona-dust-bar">
+              <div class="dust-fill" style="width:100%"></div>
+            </div>
+            <p class="persona-grams"><span class="gram-num">4.2</span> <span class="gram-unit">grams</span></p>
+            <p class="persona-ratio">Exposure ratio: <strong>5.2×</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assumptions footnote -->
+      <div class="assumptions-block">
+        <p class="assumptions-title">⚠ Stated Assumptions</p>
+        <p class="assumptions-text">
+          Breathing rate: <strong>8.3 L/min</strong> (0.0083 m³/min) — EPA Exposure Factors Handbook, Ch. 6.<br/>
+          Average AQI (2024): <strong>114.47 µg/m³</strong> — CPCB AQI Repository, Ahmedabad station data.<br/>
+          <strong>Key inference:</strong> PM10 is the predominant pollutant in Ahmedabad's AQI data. For this project, AQI value is treated as equivalent to PM10 concentration — a stated assumption, not a regulatory equivalence.<br/>
+          <em>These are not worst-case figures. They represent generalised working conditions of each profession in an Indian urban context. The construction worker does not breathe harder than the office worker. They simply cannot leave.</em>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 3 — TRUCKS
+  ════════════════════════════════════════════ -->
+  <section id="section-trucks" class="section section--light">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-tag">COLLECTIVE BURDEN</p>
+        <h2 class="section-title">1,00,000 people.<br/>A decade of dust.</h2>
+        <p class="section-desc">If you could collect all the PM10 inhaled by 1,00,000 workers over 10 years, this is what it would fill.</p>
+      </div>
+
+      <div class="trucks-stage" id="trucks-stage">
+        <!-- JS renders truck SVGs here -->
+      </div>
+
+      <div class="trucks-legend">
+        <div class="truck-legend-item">
+          <div class="legend-dot" style="background:#c8a96e"></div>
+          <span>Office Workers — <strong>640 kg</strong> total</span>
+        </div>
+        <div class="truck-legend-item">
+          <div class="legend-dot" style="background:#b07d3a"></div>
+          <span>Traffic Police — <strong>1,920 kg</strong> total</span>
+        </div>
+        <div class="truck-legend-item">
+          <div class="legend-dot" style="background:#8b5a1a"></div>
+          <span>Construction Workers — <strong>3,360 kg</strong> total</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 4 — HEALTH TIMELINE
+  ════════════════════════════════════════════ -->
+  <section id="section-health" class="section section--dark">
+    <div class="section-inner">
+      <div class="section-header">
+        <p class="section-tag">HEALTH IMPLICATIONS</p>
+        <h2 class="section-title">What happens<br/>inside the body?</h2>
+        <p class="section-desc">Continuous PM10 exposure does not announce itself. It accumulates — quietly, over time.</p>
+      </div>
+
+      <div class="health-timeline" id="health-timeline">
+        <!-- JS renders timeline here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <p>Data: CPCB AQI Repository (2024) · EPA Exposure Factors Handbook · Ahmedabad city-level PM10 monitoring</p>
+    <p>Visualisation built to communicate exposure inequality — not for clinical diagnosis.</p>
+  </footer>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP for scroll animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <script src="js/particles.js"></script>
+  <script src="js/city.js"></script>
+  <script src="js/personas.js"></script>
+  <script src="js/trucks.js"></script>
+  <script src="js/health.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

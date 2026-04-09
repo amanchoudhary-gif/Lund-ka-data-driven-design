@@ -1,0 +1,680 @@
+/* ══════════════════════════════════════════
+   DUST EXPOSURE — STYLE.CSS
+   Roboto family · Earthy muted palette
+══════════════════════════════════════════ */
+
+:root {
+  --dust-brown:    #c8a96e;
+  --dust-dark:     #8b5a1a;
+  --dust-mid:      #b07d3a;
+  --dust-light:    #e8d5b0;
+  --dust-faint:    #f5ede0;
+  --smog:          rgba(180,130,60,0.18);
+
+  --bg-dark:       #1a1410;
+  --bg-mid:        #221c14;
+  --bg-light:      #f7f2eb;
+  --bg-white:      #faf8f4;
+
+  --text-primary:  #1a1410;
+  --text-muted:    #6b5c45;
+  --text-light:    #f0e8d8;
+  --text-faint:    #a8977e;
+
+  --accent-orange: #d4612a;
+  --accent-warm:   #e8943a;
+
+  --font-main:     'Roboto', sans-serif;
+  --font-mono:     'Roboto Mono', monospace;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-dark);
+  color: var(--text-light);
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════
+   SECTIONS
+══════════════════════════════════════════ */
+.section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.section--full {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.section--dark {
+  background: var(--bg-dark);
+}
+
+.section--light {
+  background: var(--bg-light);
+  color: var(--text-primary);
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 40px 80px;
+}
+
+/* ══════════════════════════════════════════
+   SECTION HEADERS
+══════════════════════════════════════════ */
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--dust-brown);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: var(--font-main);
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  color: var(--text-light);
+}
+
+.section--light .section-title {
+  color: var(--text-primary);
+}
+
+.section-desc {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-faint);
+  max-width: 560px;
+  margin-bottom: 60px;
+}
+
+.section--light .section-desc {
+  color: var(--text-muted);
+}
+
+.section-header {
+  margin-bottom: 60px;
+}
+
+/* ══════════════════════════════════════════
+   SECTION 1 — CITY
+══════════════════════════════════════════ */
+#city-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.city-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  background: linear-gradient(
+    to right,
+    rgba(10,8,5,0.85) 0%,
+    rgba(10,8,5,0.5) 50%,
+    transparent 100%
+  );
+}
+
+.city-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--dust-brown);
+  margin-bottom: 20px;
+}
+
+.city-heading {
+  font-size: clamp(48px, 7vw, 90px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.city-heading em {
+  font-style: normal;
+  color: var(--dust-brown);
+  font-weight: 400;
+}
+
+.city-sub {
+  font-size: 14px;
+  color: var(--text-faint);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.city-sub strong {
+  color: var(--dust-brown);
+  font-weight: 500;
+}
+
+.city-aqi-badge {
+  position: absolute;
+  top: 40px;
+  right: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(200,169,110,0.12);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 8px;
+  padding: 14px 20px;
+  backdrop-filter: blur(8px);
+}
+
+.aqi-number {
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--dust-brown);
+  line-height: 1;
+}
+
+.aqi-label {
+  font-size: 11px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 1.5px solid var(--dust-brown);
+  border-bottom: 1.5px solid var(--dust-brown);
+  transform: rotate(45deg) translateY(-4px);
+  animation: bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: rotate(45deg) translateY(-4px); opacity: 1; }
+  50% { transform: rotate(45deg) translateY(2px); opacity: 0.5; }
+}
+
+/* ══════════════════════════════════════════
+   SECTION 2 — PERSONAS
+══════════════════════════════════════════ */
+.highlight-number {
+  color: var(--dust-brown);
+  font-weight: 700;
+  font-size: 1.1em;
+  font-family: var(--font-mono);
+}
+
+.personas-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 60px;
+}
+
+#funnel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.persona-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.persona-col.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.persona-3d-wrap {
+  width: 240px;
+  height: 360px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(200,169,110,0.12);
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.persona-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.persona-info {
+  width: 100%;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.persona-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+
+.persona-hours {
+  font-size: 13px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.persona-dust-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.dust-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--dust-mid), var(--dust-brown));
+  border-radius: 3px;
+  transition: width 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.persona-grams {
+  margin-bottom: 8px;
+}
+
+.gram-num {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--dust-brown);
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+.gram-unit {
+  font-size: 14px;
+  color: var(--text-faint);
+  margin-left: 4px;
+}
+
+.persona-ratio {
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+.persona-ratio strong {
+  color: var(--accent-warm);
+}
+
+/* Delay each column */
+.persona-col:nth-child(2) { transition-delay: 0.15s; }
+.persona-col:nth-child(3) { transition-delay: 0.3s; }
+
+/* ── Assumptions ── */
+.assumptions-block {
+  border-left: 3px solid rgba(200,169,110,0.4);
+  padding: 20px 24px;
+  background: rgba(200,169,110,0.06);
+  border-radius: 0 8px 8px 0;
+  margin-top: 40px;
+}
+
+.assumptions-title {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.15em;
+  color: var(--dust-brown);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.assumptions-text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-faint);
+}
+
+.assumptions-text strong {
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.assumptions-text em {
+  color: var(--dust-light);
+  font-style: italic;
+}
+
+/* ══════════════════════════════════════════
+   SECTION 3 — TRUCKS
+══════════════════════════════════════════ */
+.trucks-stage {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 48px;
+  padding: 40px 0 60px;
+  min-height: 340px;
+  flex-wrap: wrap;
+}
+
+.truck-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.truck-wrapper.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.truck-wrapper:nth-child(2) { transition-delay: 0.2s; }
+.truck-wrapper:nth-child(3) { transition-delay: 0.4s; }
+
+.truck-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+.truck-kg {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dust-dark);
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+.truck-persona {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.trucks-legend {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.truck-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════
+   SECTION 4 — HEALTH TIMELINE
+══════════════════════════════════════════ */
+.health-timeline {
+  position: relative;
+  padding: 40px 0 80px;
+}
+
+.timeline-axis {
+  position: relative;
+  height: 4px;
+  background: rgba(200,169,110,0.15);
+  border-radius: 2px;
+  margin: 60px 0 0;
+  overflow: visible;
+}
+
+.timeline-progress {
+  height: 100%;
+  background: linear-gradient(to right, var(--dust-brown), var(--accent-orange));
+  border-radius: 2px;
+  width: 0;
+  transition: width 2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.timeline-stages {
+  display: flex;
+  gap: 0;
+  margin-bottom: 8px;
+  align-items: flex-end;
+}
+
+.timeline-stage {
+  position: relative;
+  padding: 24px 20px 20px;
+  border-radius: 10px 10px 0 0;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,169,110,0.1);
+  border-bottom: none;
+  transition: background 0.4s ease;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.timeline-stage:hover {
+  background: rgba(200,169,110,0.08);
+}
+
+/* Width proportions: Hours 1%, Days-Weeks 10%, Months 30%, Years 60%, Lifetime 100% */
+.stage--hours     { flex: 1; }
+.stage--days      { flex: 10; }
+.stage--months    { flex: 30; }
+.stage--years     { flex: 60; }
+.stage--lifetime  { flex: 100; }
+
+.stage-period {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dust-brown);
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+
+.stage-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-light);
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+
+.stage-symptoms {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stage-symptoms li {
+  font-size: 12px;
+  color: var(--text-faint);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage-symptoms li::before {
+  content: '— ';
+  color: var(--dust-brown);
+  opacity: 0.5;
+}
+
+.stage-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--dust-brown);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.timeline-stage.active .stage-indicator {
+  opacity: 1;
+}
+
+/* ── Timeline note ── */
+.timeline-note {
+  font-size: 13px;
+  color: var(--text-faint);
+  font-style: italic;
+  margin-top: 28px;
+  padding-left: 4px;
+  border-left: 2px solid rgba(200,169,110,0.3);
+  padding-left: 14px;
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.site-footer {
+  background: #100d08;
+  padding: 40px 60px;
+  border-top: 1px solid rgba(200,169,110,0.12);
+}
+
+.site-footer p {
+  font-size: 12px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .personas-stage {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  #funnel-canvas { display: none; }
+
+  .city-overlay { padding: 30px; }
+  .city-heading { font-size: 42px; }
+  .city-aqi-badge { top: 20px; right: 20px; }
+
+  .section-inner { padding: 60px 24px 60px; }
+
+  .timeline-stages {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline-stage {
+    border-radius: 8px;
+    border-bottom: 1px solid rgba(200,169,110,0.1);
+  }
+
+  .stage--hours, .stage--days, .stage--months, .stage--years, .stage--lifetime {
+    flex: none;
+    width: 100%;
+  }
+
+  .trucks-stage { flex-direction: column; align-items: center; }
+
+  .site-footer { padding: 32px 24px; }
+}
+
+/* ══════════════════════════════════════════
+   UTILITY ANIMATIONS
+══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease forwards;
+}
+
+/* Smog overlay for city atmosphere */
+.smog-layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgba(140,100,40,0.15) 60%,
+    rgba(100,70,20,0.35) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
